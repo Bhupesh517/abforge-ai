@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>AI Resume Analysis</h2>
+
+{% if error %}
+    <div style="color:red;">
+        <strong>Error:</strong> {{ error }}
+    </div>
+{% endif %}
+
+{% if analysis %}
+    <div style="white-space: pre-wrap; border:1px solid #ccc; padding:15px;">
+        {{ analysis }}
+    </div>
+{% else %}
+    <p>Processing resume...</p>
+{% endif %}
+
+<br>
+<a href="/">Back to Dashboard</a>
+
+{% endblock %}

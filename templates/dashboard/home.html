@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <div class="alert alert-info">
+    Remaining AI Calls Today: <strong>{{ remaining_calls }}</strong>
+</div>
+
+    <h2 class="mb-3">Welcome to ABFORGE AI</h2>
+    <p>You are logged in as <strong>{{ request.user.username }}</strong>.</p>
+
+    <hr>
+
+    <!-- ================= SKILLS SECTION ================= -->
+    <h3>Your Skills:</h3>
+
+    <ul>
+        {% for us in user_skills %}
+            <li>{{ us.skill.name }}</li>
+        {% empty %}
+            <li>No skills selected</li>
+        {% endfor %}
+    </ul>
+
+    <a href="/skills/select/" class="btn btn-sm btn-outline-primary mb-4">
+        Update Skills
+    </a>
+
+    <hr>
+
+    <!-- ================= RESUME SECTION ================= -->
+    <h3>Latest Resume Extract Preview:</h3>
+
+    {% if request.user.resume_set.last %}
+        
+        <div style="max-height:250px; overflow:auto; border:1px solid #ccc; padding:15px; background:#f8f9fa;">
+            {{ request.user.resume_set.last.extracted_text|truncatechars:800 }}
+        </div>
+
+        <p class="mt-2">
+            <strong>Uploaded At:</strong>
+            {{ request.user.resume_set.last.uploaded_at }}
+        </p>
+
+        <!-- ✅ AI ANALYZE BUTTON -->
+<a href="{% url 'analyze_resume' %}" class="btn btn-warning">
+    Analyze Resume with AI
+</a>
+
+    {% else %}
+        <p>No resume uploaded yet.</p>
+
+        <a href="/resume/upload/" class="btn btn-sm btn-outline-success">
+            Upload Resume
+        </a>
+    {% endif %}
+
+</div>
+
+{% endblock %}

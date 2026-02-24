@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Mock Interview</h2>
+<hr>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {% for q in questions %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>Question {{ forloop.counter }}</h5>
+                <p>{{ q.question_text }}</p>
+
+                <textarea 
+                    name="answer_{{ q.id }}" 
+                    class="form-control" 
+                    rows="4"
+                    required></textarea>
+            </div>
+        </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-primary">
+        Submit Interview
+    </button>
+
+</form>
+
+{% endblock %}

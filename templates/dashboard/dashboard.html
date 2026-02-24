@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+
+<h2>Welcome {{ request.user.username }}</h2>
+
+<h3>Your Skill Sets:</h3>
+
+{% if skillsets %}
+    {% for set in skillsets %}
+        <p><strong>{{ set.name }}</strong></p>
+        <ul>
+            {% for skill in set.skills.all %}
+                <li>{{ skill.name }}</li>
+            {% endfor %}
+        </ul>
+    {% endfor %}
+{% else %}
+    <p>No skills selected yet.</p>
+{% endif %}
+
+<br>
+<a href="/skills/select/">Update Skills</a><br><br>
+<a href="/resume/">Upload Resume</a><br><br>
+<a href="/interview/">Start Interview</a><br><br>
+<a href="/accounts/logout/">Logout</a>
+
+</body>
+</html>

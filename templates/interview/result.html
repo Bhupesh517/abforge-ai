@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Interview Result</h2>
+<hr>
+
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h4>Total Score: {{ session.score }}</h4>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5>Performance Breakdown</h5>
+        <canvas id="interviewRadar"></canvas>
+    </div>
+</div>
+
+{% for q in questions %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>Question {{ forloop.counter }}</h5>
+            <p><strong>Question:</strong> {{ q.question_text }}</p>
+            <p><strong>Your Answer:</strong> {{ q.user_answer }}</p>
+            <p><strong>Score:</strong> {{ q.score }}</p>
+
+            <p><strong>AI Feedback:</strong></p>
+            <pre>{{ q.ai_feedback }}</pre>
+        </div>
+    </div>
+{% endfor %}
+
+
+{% if radar_data %}
+<script>
+    const radarData = {{ radar_data|safe }};
+
+    const ctx = document.getElementById("interviewRadar");
+
+    new Chart(ctx, {
+        type: "radar",
+        data: {
+            labels: [
+                "Technical",
+                "Problem Solving",
+                "Communication",
+                "Confidence",
+                "Clarity"
+            ],
+            datasets: [{
+                label: "Interview Performance",
+                data: radarData,
+                fill: true,
+                backgroundColor: "rgba(255, 99, 132, 0.2)",
+                borderColor: "rgb(255, 99, 132)",
+                pointBackgroundColor: "rgb(255, 99, 132)"
+            }]
+        },
+        options: {
+            scales: {
+                r: {
+                    min: 0,
+                    max: 100
+                }
+            }
+        }
+    });
+</script>
+{% endif %}
+
+{% endblock %}
